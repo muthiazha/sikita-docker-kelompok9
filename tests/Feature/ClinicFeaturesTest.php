@@ -379,7 +379,6 @@ class ClinicFeaturesTest extends TestCase
         $medicineId = DB::table('obat')->insertGetId([
             'kode' => 'OBT-BYR-1',
             'nama' => 'Amoksisilin',
-            'unit' => 'kapsul',
             'satuan' => 'kapsul',
             'stok' => 50,
             'stok_minimum' => 5,

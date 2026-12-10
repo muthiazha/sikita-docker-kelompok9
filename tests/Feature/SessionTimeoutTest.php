@@ -16,7 +16,7 @@ class SessionTimeoutTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-
+        config(['session.timeout_seconds' => 60]);
         $this->seed(PeranSeeder::class);
     }
 

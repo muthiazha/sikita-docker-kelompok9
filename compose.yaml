@@ -1,58 +1,43 @@
+
 services:
   app:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: sikita-app
     restart: unless-stopped
     ports:
-      - "${APP_PORT:-8000}:8000"
+      - "8000:8000"
     env_file:
       - .env
     environment:
-      APP_ENV: ${APP_ENV:-local}
       DB_CONNECTION: pgsql
-      DB_HOST: postgres
+      DB_HOST: db
       DB_PORT: 5432
-      DB_DATABASE: ${DB_DATABASE:-sikitacc}
-      DB_USERNAME: ${DB_USERNAME:-postgres}
-      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      DB_DATABASE: sikita
+      DB_USERNAME: postgres
+      DB_PASSWORD: sikita_docker_123
+      SESSION_DRIVER: file
     volumes:
-      - app_storage:/var/www/html/storage
+      - app_public_storage:/var/www/html/storage/app/public
     depends_on:
-      postgres:
+      db:
         condition: service_healthy
-    networks:
-      - sikita-network
 
-  postgres:
+  db:
     image: postgres:16-alpine
-    container_name: sikita-postgres
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:${DB_PORT:-5432}:5432"
     environment:
-      POSTGRES_DB: ${DB_DATABASE:-sikitacc}
-      POSTGRES_USER: ${DB_USERNAME:-postgres}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
-      POSTGRES_HOST_AUTH_METHOD: ${POSTGRES_HOST_AUTH_METHOD:-trust}
+      POSTGRES_DB: sikita
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: sikita_docker_123
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-postgres} -d ${DB_DATABASE:-sikitacc}"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sikita"]
       interval: 5s
       timeout: 5s
       retries: 10
-      start_period: 10s
-    networks:
-      - sikita-network
 
 volumes:
   postgres_data:
-    driver: local
-  app_storage:
-    driver: local
-
-networks:
-  sikita-network:
-    driver: bridge
+  app_public_storage:

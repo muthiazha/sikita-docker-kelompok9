@@ -266,7 +266,7 @@ class AuthTest extends TestCase
 
         // POST /logout berhasil
         $response = $this->actingAs($user)->post('/logout');
-        $response->assertRedirect(route('login'));
+        $response->assertRedirect(route('landing'));
         $this->assertGuest();
 
         // Setelah logout, tidak dapat membuka dashboard pasien lagi
