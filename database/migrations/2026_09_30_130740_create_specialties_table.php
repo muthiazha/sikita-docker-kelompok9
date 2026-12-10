@@ -11,12 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('prescriptions', function (Blueprint $table) {
+        Schema::create('specialties', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('medical_record_id')->constrained()->cascadeOnDelete();
-            $table->string('prescription_number', 30)->unique();
-            $table->dateTime('prescribed_at');
-            $table->text('notes')->nullable();
+            $table->string('code', 20)->unique();
+            $table->string('name')->unique();
+            $table->text('description')->nullable();
             $table->timestamps();
         });
     }
@@ -26,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('prescriptions');
+        Schema::dropIfExists('specialties');
     }
 };
